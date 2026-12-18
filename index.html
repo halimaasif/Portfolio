@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halima M. Asif | Full Stack Web Developer</title>
+<meta name="description" content="Portfolio of Halima M. Asif, Full Stack Web Developer: PHP, Laravel, ASP.NET Core, WordPress and SQL.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0b2545;--navy2:#13315c;--teal:#12a594;--gold:#f2b134;--bg:#f5f7fa;--ink:#12263f;--mute:#5b6b80;--line:#dde4ec;--r:16px}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--bg);color:var(--ink);font:400 1.03rem/1.7 Manrope,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;line-height:1.2}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{width:min(1120px,92%);margin:auto}
+section{padding:90px 0}
+h2{font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:10px}
+h2::after{content:"";display:block;width:56px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--teal),var(--gold));margin-top:12px}
+.sub{color:var(--mute);max-width:56ch;margin:14px 0 40px}
+header{position:fixed;inset:0 0 auto;z-index:20;background:rgba(11,37,69,.92);backdrop-filter:blur(12px)}
+nav{display:flex;align-items:center;justify-content:space-between;height:64px;color:#fff}
+.logo{font:800 1.25rem Sora,sans-serif;text-decoration:none}
+.logo span{color:var(--gold)}
+nav ul{display:flex;gap:26px;list-style:none;padding:0}
+nav ul a{text-decoration:none;color:#c5d3e6;font-weight:600;font-size:.95rem;transition:color .2s}
+nav ul a:hover{color:var(--gold)}
+.burger{display:none;background:none;border:1px solid #3b5a85;color:#fff;border-radius:10px;padding:8px 12px;cursor:pointer;font:inherit}
+.hero{min-height:100vh;display:flex;align-items:center;padding:110px 0 70px;background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-60px;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:48px 48px;animation:grid 12s linear infinite}
+@keyframes grid{to{transform:translate(48px,48px)}}
+.orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.4;animation:float 12s ease-in-out infinite}
+.o1{width:380px;height:380px;background:var(--teal);top:5%;right:8%}
+.o2{width:300px;height:300px;background:var(--gold);bottom:0;left:-4%;opacity:.22;animation-delay:-5s}
+@keyframes float{50%{transform:translate(30px,-30px) scale(1.1)}}
+.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;position:relative}
+.hi{color:var(--gold);font-weight:700;margin-bottom:6px}
+h1{font-size:clamp(2.5rem,6.2vw,4.5rem);font-weight:800;animation:rise .9s both}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}}
+.role{font:600 clamp(1.15rem,2.5vw,1.6rem) Sora,sans-serif;color:#7fe0d2;margin:14px 0 16px;min-height:2.2em}
+.role i{display:inline-block;width:3px;height:1.1em;background:var(--gold);vertical-align:-3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.lead{color:#c5d3e6;max-width:52ch;margin-bottom:26px;animation:rise .9s .2s both}
+.btns{display:flex;gap:12px;flex-wrap:wrap;align-items:center;animation:rise .9s .35s both}
+.btn{display:inline-block;padding:12px 26px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--teal);color:#fff;transition:transform .2s,box-shadow .2s;cursor:pointer;font-family:inherit;font-size:1rem}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(18,165,148,.35)}
+.btn.p{background:var(--teal)}
+.soc{display:flex;gap:10px;margin-top:22px;animation:rise .9s .5s both}
+.soc a{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border:1px solid #3b5a85;border-radius:999px;text-decoration:none;color:#dbe6f5;font-weight:600;font-size:.92rem;transition:.2s}
+.soc a:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px)}
+.soc svg{width:18px;height:18px;fill:currentColor}
+.code{background:#07182e;border:1px solid #1e3b66;border-radius:var(--r);box-shadow:0 30px 70px rgba(0,0,0,.45);overflow:hidden;animation:bob 6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-12px)}}
+.code .bar{display:flex;gap:7px;padding:12px 16px;background:#0e2a4f;align-items:center;font-size:.8rem;color:#9fb4d1}
+.code .bar b{width:11px;height:11px;border-radius:50%;background:#ff6b6b}
+.code .bar b:nth-child(2){background:#ffd166}.code .bar b:nth-child(3){background:#6bd6a0}
+.code .bar span{margin-left:10px}
+pre{padding:20px;font:.88rem/1.7 ui-monospace,Consolas,monospace;color:#cfe0f7;min-height:300px;white-space:pre-wrap}
+.k{color:var(--gold)}.s{color:#7fe0d2}.c{color:#6b86ad}
+.ribbon{background:var(--navy2);color:#9fb4d1;overflow:hidden;padding:14px 0;font:600 .95rem Sora,sans-serif;white-space:nowrap}
+.ribbon div{display:inline-block;animation:slide 28s linear infinite}
+.ribbon span{margin:0 26px}.ribbon span::before{content:"\25C6";color:var(--gold);margin-right:26px}
+@keyframes slide{to{transform:translateX(-50%)}}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:28px;box-shadow:0 6px 20px rgba(11,37,69,.05)}
+.about{display:grid;grid-template-columns:1.3fr 1fr;gap:28px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.stat{text-align:center;padding:14px;background:var(--bg);border-radius:12px}
+.stat b{display:block;font:800 2rem Sora;color:var(--teal)}
+.stat span{color:var(--mute);font-size:.88rem}
+#skills{background:#fff}
+.sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.sk h3{font-size:1.1rem;margin-bottom:16px;color:var(--navy2)}
+.bar2{margin-bottom:14px;font-size:.92rem}
+.bar2 div{display:flex;justify-content:space-between;margin-bottom:5px;font-weight:600}
+.track{height:8px;background:#e8eef5;border-radius:9px;overflow:hidden}
+.fill{height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));border-radius:9px;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:3px 14px;font-size:.86rem;color:var(--mute);background:var(--bg)}
+.chip.new{border-color:var(--teal);color:var(--teal);background:#e6f6f4;font-weight:700}
+.proj{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px}
+.proj .card{padding:0;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s;will-change:transform}
+.proj .card:hover{box-shadow:0 18px 40px rgba(11,37,69,.15)}
+.thumb{position:relative;height:200px;background:linear-gradient(135deg,var(--navy),var(--navy2));overflow:hidden}
+.thumb svg{width:100%;height:100%}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .5s,opacity .5s}
+.thumb img.alt{opacity:0}.card:hover .thumb img.alt{opacity:1}
+.card:hover .thumb img{transform:scale(1.06)}
+.body{padding:22px 24px 26px;display:flex;flex-direction:column;gap:10px}
+.tag{align-self:flex-start;background:var(--gold);color:#3b2a00;font-weight:800;font-size:.75rem;padding:2px 12px;border-radius:999px}
+.stack{color:var(--teal);font-weight:700;font-size:.88rem}
+.body ul{padding-left:20px;color:var(--mute);font-size:.96rem}
+.body li{margin-bottom:3px}
+.tl{border-left:3px solid var(--line);margin-left:10px}
+.tl div{position:relative;padding:0 0 28px 30px}
+.tl div::before{content:"";position:absolute;left:-11px;top:5px;width:19px;height:19px;border-radius:50%;background:var(--teal);border:4px solid var(--bg);box-shadow:0 0 0 0 rgba(18,165,148,.5);animation:pulse 2.4s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 12px rgba(18,165,148,0)}}
+.tl h3{font-size:1.15rem}.tl p{color:var(--mute)}
+#process{background:#fff}
+.edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.edu p{color:var(--mute)}
+#contact{background:var(--navy);color:#fff}
+#contact .sub{color:#b5c5db}
+.ct{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+form{display:grid;gap:14px;max-width:560px}
+input,textarea{width:100%;background:#0e2a4f;border:1px solid #2a4a78;color:#fff;padding:14px;border-radius:12px;font:inherit}
+input::placeholder,textarea::placeholder{color:#8aa3c6}
+.ct a.l{display:block;margin-bottom:10px;color:#7fe0d2;text-decoration:none;font-weight:600}
+.ct a.l:hover{color:var(--gold)}
+footer{text-align:center;padding:24px;background:#071a33;color:#8aa3c6;font-size:.9rem}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s}
+.rv.in{opacity:1;transform:none}
+@media(max-width:860px){
+ .grid,.about,.ct{grid-template-columns:1fr}
+ .burger{display:block}
+ nav ul{position:absolute;top:64px;left:0;right:0;flex-direction:column;background:var(--navy2);padding:18px 6%;gap:16px;display:none}
+ nav ul.open{display:flex}
+ section{padding:68px 0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.fill{width:var(--w)!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav>
+ <a class="logo" href="#top">Halima<span>.</span>dev</a>
+ <button class="burger" aria-label="Open menu" aria-expanded="false">Menu</button>
+ <ul id="menu">
+  <li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#projects">Projects</a></li>
+  <li><a href="#process">Process</a></li><li><a href="#education">Education</a></li><li><a href="#contact">Contact</a></li>
+ </ul>
+</nav></div></header>
+
+<main id="top">
+<section class="hero"><div class="orb o1"></div><div class="orb o2"></div>
+<div class="wrap grid">
+ <div>
+  <p class="hi">Hi, I'm</p>
+  <h1>Halima M. Asif</h1>
+  <p class="role"><span id="typed"></span><i></i></p>
+  <p class="lead">I build fast, responsive, database-driven websites with PHP, Laravel, ASP.NET Core and WordPress, from the first sketch to the live server.</p>
+  <div class="btns"><a class="btn p" href="#projects">See my projects</a><a class="btn" href="halima-cv.pdf" download>Download CV</a></div>
+  <div class="soc">
+   <a href="https://www.linkedin.com/in/halima-muhammad-asif-9746bb40a/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.6V9h3.5v11.5z"/></svg>LinkedIn</a>
+   <a href="https://github.com/halimaasif" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub</a>
+  </div>
+ </div>
+ <div class="code" aria-hidden="true">
+  <div class="bar"><b></b><b></b><b></b><span>StudentController.php</span></div>
+  <pre id="code"></pre>
+ </div>
+</div></section>
+
+<div class="ribbon" aria-hidden="true"><div>
+ <span>PHP</span><span>Laravel</span><span>ASP.NET Core</span><span>.NET MVC</span><span>MySQL</span><span>SQL Server</span><span>WordPress</span><span>Bootstrap 5</span><span>JavaScript</span>
+ <span>PHP</span><span>Laravel</span><span>ASP.NET Core</span><span>.NET MVC</span><span>MySQL</span><span>SQL Server</span><span>WordPress</span><span>Bootstrap 5</span><span>JavaScript</span>
+</div></div>
+
+<section id="about"><div class="wrap">
+ <h2>About me</h2><p class="sub">Detail-oriented and curious, with a habit of debugging until things are clean.</p>
+ <div class="about rv">
+  <div class="card"><p>I'm a Full Stack Web Developer based in Karachi. I build responsive, database-driven websites with PHP, MySQL, Laravel and WordPress, and I'm growing into the Microsoft stack with .NET MVC and ASP.NET Core.</p><br><p>I care about clean code, practical problem-solving and interfaces that feel easy to use. My work covers authentication, CRUD, sessions, form validation, database design, SEO and debugging.</p></div>
+  <div class="card stats">
+   <div class="stat"><b data-count="5">0</b><span>Projects built</span></div>
+   <div class="stat"><b data-count="3">0</b><span>Frameworks</span></div>
+   <div class="stat"><b data-count="2">0</b><span>Databases</span></div>
+   <div class="stat"><b data-count="100" data-suffix="%">0</b><span>Responsive</span></div>
+  </div>
+ </div>
+</div></section>
+
+<section id="skills"><div class="wrap">
+ <h2>Skills</h2><p class="sub">Highlighted skills are my newest additions.</p>
+ <div class="sk">
+  <div class="card"><h3>Backend</h3>
+   <div class="bar2"><div><span>PHP</span><span>85%</span></div><div class="track"><div class="fill" data-w="85"></div></div></div>
+   <div class="bar2"><div><span>Laravel (MVC)</span><span>80%</span></div><div class="track"><div class="fill" data-w="80"></div></div></div>
+   <div class="bar2"><div><span>.NET MVC</span><span>65%</span></div><div class="track"><div class="fill" data-w="65"></div></div></div>
+   <div class="bar2"><div><span>ASP.NET Core</span><span>60%</span></div><div class="track"><div class="fill" data-w="60"></div></div></div>
+   <div class="chips"><span class="chip new">.NET MVC</span><span class="chip new">ASP.NET Core</span><span class="chip">Authentication</span><span class="chip">Sessions</span></div>
+  </div>
+  <div class="card"><h3>Frontend</h3>
+   <div class="bar2"><div><span>HTML5 &amp; CSS3</span><span>90%</span></div><div class="track"><div class="fill" data-w="90"></div></div></div>
+   <div class="bar2"><div><span>JavaScript &amp; jQuery</span><span>78%</span></div><div class="track"><div class="fill" data-w="78"></div></div></div>
+   <div class="bar2"><div><span>Bootstrap 5</span><span>88%</span></div><div class="track"><div class="fill" data-w="88"></div></div></div>
+   <div class="chips"><span class="chip">Responsive Design</span><span class="chip">UI Design</span></div>
+  </div>
+  <div class="card"><h3>Database</h3>
+   <div class="bar2"><div><span>MySQL</span><span>85%</span></div><div class="track"><div class="fill" data-w="85"></div></div></div>
+   <div class="bar2"><div><span>SQL Server</span><span>72%</span></div><div class="track"><div class="fill" data-w="72"></div></div></div>
+   <div class="chips"><span class="chip">Joins</span><span class="chip">GROUP BY</span><span class="chip">HAVING</span><span class="chip">Database Design</span></div>
+  </div>
+  <div class="card"><h3>CMS, SEO &amp; Tools</h3>
+   <div class="chips"><span class="chip">WordPress</span><span class="chip">Theme Customization</span><span class="chip">On-Page SEO</span><span class="chip">Meta Tags</span><span class="chip">Performance</span><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">VS Code</span><span class="chip">XAMPP</span><span class="chip">WAMP</span><span class="chip">cPanel</span><span class="chip">Canva</span></div>
+  </div>
+ </div>
+</div></section>
+
+<section id="projects"><div class="wrap">
+ <h2>Selected projects</h2><p class="sub">Real, working websites with databases behind them. Hover over Medico or SoundWave to see a second screen.</p>
+ <div class="proj">
+  <article class="card rv"><div class="thumb"><svg viewBox="0 0 400 200"><rect x="30" y="24" width="340" height="152" rx="10" fill="#fff" opacity=".95"/><rect x="30" y="24" width="340" height="22" rx="10" fill="#12a594"/><rect x="48" y="64" width="150" height="14" rx="4" fill="#0b2545"/><rect x="48" y="88" width="110" height="8" rx="4" fill="#9fb4d1"/><rect x="48" y="130" width="70" height="22" rx="11" fill="#f2b134"/><rect x="230" y="64" width="120" height="96" rx="8" fill="#e6f6f4"/><path d="M290 90v40M270 110h40" stroke="#12a594" stroke-width="10" stroke-linecap="round"/></svg><img src="images/medico.jpg" alt="Medico symptom checker" loading="lazy" onerror="this.remove()"><img class="alt" src="images/medico-login.jpg" alt="Medico login page" loading="lazy" onerror="this.remove()"></div>
+   <div class="body"><span class="tag">Newest</span><h3>Medico: Healthcare &amp; Medical Store</h3><span class="stack">Laravel · PHP MVC · MySQL · Bootstrap</span>
+   <ul><li>Real-world medical website built on Laravel's MVC architecture.</li><li>Secure login, registration, sessions and form validation.</li><li>Symptom checker (Medico Diagnostics) with text and voice input.</li><li>User profile settings and MySQL-backed records.</li><li>Fully responsive on mobile, tablet and desktop.</li></ul></div></article>
+
+  <article class="card rv"><div class="thumb"><svg viewBox="0 0 400 200"><rect x="30" y="24" width="340" height="152" rx="10" fill="#fff" opacity=".95"/><rect x="48" y="40" width="90" height="10" rx="4" fill="#0b2545"/><rect x="48" y="62" width="150" height="20" rx="5" fill="#e8eef5"/><rect x="48" y="90" width="150" height="20" rx="5" fill="#e8eef5"/><rect x="48" y="118" width="150" height="20" rx="5" fill="#e8eef5"/><rect x="48" y="146" width="64" height="18" rx="9" fill="#12a594"/><g fill="#0b2545"><rect x="222" y="62" width="130" height="10" rx="3"/></g><g fill="#c9d6e6"><rect x="222" y="82" width="130" height="8" rx="3"/><rect x="222" y="98" width="130" height="8" rx="3"/><rect x="222" y="114" width="130" height="8" rx="3"/><rect x="222" y="130" width="130" height="8" rx="3"/></g></svg><img src="images/student-management.jpg" alt="Student Management add-student form" loading="lazy" onerror="this.remove()"></div>
+   <div class="body"><span class="tag">New</span><h3>Student Management System</h3><span class="stack">PHP · Laravel · MySQL · Bootstrap</span>
+   <ul><li>Add Student form saves each record directly to the MySQL database.</li><li>Laravel MVC with models, controllers, migrations and Blade views.</li><li>Server-side form validation with clear error messages.</li><li>Student list with view, edit and delete (CRUD).</li></ul></div></article>
+
+  <article class="card rv"><div class="thumb"><svg viewBox="0 0 400 200"><rect x="30" y="24" width="340" height="152" rx="10" fill="#fff" opacity=".95"/><circle cx="90" cy="100" r="34" fill="#12a594"/><path d="M82 86l22 14-22 14z" fill="#fff"/><rect x="150" y="70" width="190" height="12" rx="4" fill="#0b2545"/><rect x="150" y="94" width="150" height="8" rx="4" fill="#9fb4d1"/><rect x="150" y="116" width="170" height="8" rx="4" fill="#c9d6e6"/></svg><img src="images/Capture.PNG" alt="SoundWave Studio home page" loading="lazy" onerror="this.remove()"><img class="alt" src="images/Capture.PNG" alt="SoundWave Studio music tracks page" loading="lazy" onerror="this.remove()"></div>
+   <div class="body"><h3>SoundWave Studio</h3><span class="stack">PHP · MySQL · Bootstrap · jQuery</span>
+   <ul><li>Music and video platform with artists, albums, genres and languages.</li><li>Login/signup, sessions and validation for controlled access.</li><li>CRUD forms, search and ratings/reviews with a responsive UI.</li></ul></div></article>
+
+  <article class="card rv"><div class="thumb"><svg viewBox="0 0 400 200"><rect x="30" y="24" width="340" height="152" rx="10" fill="#fff" opacity=".95"/><rect x="48" y="44" width="80" height="60" rx="8" fill="#f2b134"/><rect x="140" y="44" width="80" height="60" rx="8" fill="#12a594"/><rect x="232" y="44" width="80" height="60" rx="8" fill="#13315c"/><rect x="48" y="118" width="264" height="10" rx="4" fill="#c9d6e6"/><rect x="48" y="140" width="110" height="22" rx="11" fill="#0b2545"/></svg><img src="images/Capture home.PNG" alt="London Bakers &amp; Sweets home page" loading="lazy" onerror="this.remove()"></div>
+   <div class="body"><h3>London Bakers &amp; Sweets</h3><span class="stack">E-commerce · Jan–Feb 2025 · PHP · MySQL</span>
+   <ul><li>Shopping cart and checkout workflow.</li><li>PHP sessions, coupon logic and MySQL product/order data.</li><li>localStorage cart persistence across all screen sizes.</li></ul></div></article>
+
+  <article class="card rv"><div class="thumb"><svg viewBox="0 0 400 200"><rect x="30" y="24" width="340" height="152" rx="10" fill="#fff" opacity=".95"/><rect x="30" y="24" width="340" height="60" rx="10" fill="#13315c"/><rect x="50" y="42" width="140" height="14" rx="4" fill="#f2b134"/><rect x="50" y="100" width="90" height="60" rx="6" fill="#e6f6f4"/><rect x="154" y="100" width="90" height="60" rx="6" fill="#e6f6f4"/><rect x="258" y="100" width="90" height="60" rx="6" fill="#e6f6f4"/></svg><img src="images/wordpress-ui.jpg" alt="Sample WordPress theme layout" loading="lazy" onerror="this.remove()"></div>
+   <div class="body"><h3>WordPress &amp; UI Projects</h3><span class="stack">WordPress · SEO · UI design</span>
+   <ul><li>Customized themes and layouts with basic SEO improvements.</li><li>Modern UI and banner designs with clear visual hierarchy.</li></ul></div></article>
+ </div>
+</div></section>
+
+<section id="process"><div class="wrap">
+ <h2>How I work</h2><p class="sub">The same four steps on every project.</p>
+ <div class="tl rv">
+  <div><h3>Discovery</h3><p>Goals, users, requirements and features.</p></div>
+  <div><h3>Design</h3><p>Structure, UI, flow and responsive layout.</p></div>
+  <div><h3>Develop</h3><p>Frontend, backend, database and testing.</p></div>
+  <div><h3>Deploy</h3><p>Hosting, final testing and optimization.</p></div>
+ </div>
+</div></section>
+
+<section id="education"><div class="wrap">
+ <h2>Education</h2><p class="sub">&nbsp;</p>
+ <div class="edu rv">
+  <div class="card"><h3>Software Engineering Diploma</h3><p>Aptech, Scheme-33, Karachi<br>In progress</p></div>
+  <div class="card"><h3>Intermediate, Commerce</h3><p>Govt. Degree Girls College, Karachi<br>2022 – 2024</p></div>
+ </div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+ <h2>Let's work together</h2><p class="sub">Have a project or a job in mind? Send a message.</p>
+ <div class="ct">
+  <form id="f"><input id="n" placeholder="Your name" required><input id="e" type="email" placeholder="Your email" required><textarea id="m" rows="5" placeholder="How can I help?" required></textarea><button class="btn p" type="submit">Send message</button></form>
+  <div>
+   <a class="l" href="mailto:Halimaasif0721@gmail.com">Halimaasif0721@gmail.com</a>
+   <a class="l" href="tel:+923353505361">+92 335 3505361</a>
+   <a class="l" href="https://www.linkedin.com/in/halima-muhammad-asif-9746bb40a/" target="_blank" rel="noopener">LinkedIn: halima-muhammad-asif</a>
+   <a class="l" href="https://github.com/halimaasif" target="_blank" rel="noopener">GitHub: halimaasif</a>
+   <p style="color:#b5c5db">Karachi, Pakistan</p>
+  </div>
+ </div>
+</div></section>
+</main>
+<footer>© <span id="y"></span> Halima M. Asif. Full Stack Web Developer.</footer>
+
+<script>
+const $=s=>document.querySelector(s),reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+$('#y').textContent=new Date().getFullYear();
+const b=$('.burger'),m=$('#menu');
+b.onclick=()=>{const o=m.classList.toggle('open');b.setAttribute('aria-expanded',o)};
+m.onclick=e=>{if(e.target.tagName==='A'){m.classList.remove('open');b.setAttribute('aria-expanded',false)}};
+const roles=['Full Stack Web Developer','Laravel & PHP Developer','ASP.NET Core Learner','WordPress & SEO Builder'];
+let ri=0,ci=0,del=false;
+(function type(){const t=roles[ri];$('#typed').textContent=t.slice(0,ci);
+ if(reduce){$('#typed').textContent=roles[0];return}
+ if(!del&&ci===t.length){del=true;return setTimeout(type,1500)}
+ if(del&&ci===0){del=false;ri=(ri+1)%roles.length}
+ ci+=del?-1:1;setTimeout(type,del?35:75)})();
+const code=`<span class="c">// Student Management: add student</span>
+<span class="k">public function</span> store(Request $r) {
+  $data = $r->validate([
+    <span class="s">'name'</span>  => <span class="s">'required'</span>,
+    <span class="s">'email'</span> => <span class="s">'required|email'</span>,
+    <span class="s">'class'</span> => <span class="s">'required'</span>,
+  ]);
+  Student::create($data);
+  <span class="k">return</span> redirect()
+    ->route(<span class="s">'students.index'</span>)
+    ->with(<span class="s">'success'</span>, <span class="s">'Student saved'</span>);
+}`;
+const pre=$('#code');
+if(reduce){pre.innerHTML=code}else{
+ const tmp=document.createElement('div');tmp.innerHTML=code;const total=tmp.textContent.length;let n=0;
+ (function walk(){n+=3;let count=0,out='';
+  (function r(node){node.childNodes.forEach(c=>{if(count>=n)return;
+   if(c.nodeType===3){const take=c.textContent.slice(0,n-count);out+=take.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');count+=take.length}
+   else{out+=`<span class="${c.className}">`;r(c);out+='</span>'}})})(tmp);
+  pre.innerHTML=out;if(n<total)setTimeout(walk,24)})();
+}
+document.querySelectorAll('.fill').forEach(f=>f.style.setProperty('--w',f.dataset.w+'%'));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;
+ const t=e.target;t.classList.add('in');
+ t.querySelectorAll('.fill').forEach(f=>f.style.width=f.dataset.w+'%');
+ t.querySelectorAll('[data-count]').forEach(c=>{const end=+c.dataset.count,suf=c.dataset.suffix||'+';let v=0;
+  const step=()=>{v=Math.min(end,v+Math.ceil(end/40));c.textContent=v+(v===end?suf:'');if(v<end)requestAnimationFrame(step)};step()});
+ io.unobserve(t)}),{threshold:.2});
+document.querySelectorAll('.rv,.sk').forEach((el,i)=>{el.style.transitionDelay=(i%3)*.12+'s';io.observe(el)});
+// light tilt on project cards
+if(!reduce)document.querySelectorAll('.proj .card').forEach(c=>{
+ c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  c.style.transform=`perspective(800px) rotateY(${x*6}deg) rotateX(${-y*6}deg) translateY(-6px)`});
+ c.addEventListener('mouseleave',()=>c.style.transform='')});
+$('#f').onsubmit=e=>{e.preventDefault();
+ const s=encodeURIComponent('Portfolio message from '+$('#n').value);
+ const body=encodeURIComponent($('#m').value+'\n\n'+$('#n').value+' ('+$('#e').value+')');
+ location.href=`mailto:Halimaasif0721@gmail.com?subject=${s}&body=${body}`};
+</script>
+</body>
+</html>
