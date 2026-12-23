@@ -1,166 +1,202 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Halima M. Asif | Full Stack Web Developer</title>
 <meta name="description" content="Portfolio of Halima M. Asif, Full Stack Web Developer: PHP, Laravel, ASP.NET Core, WordPress and SQL.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#0b2545;--navy2:#13315c;--teal:#12a594;--gold:#f2b134;--bg:#f5f7fa;--ink:#12263f;--mute:#5b6b80;--line:#dde4ec;--r:16px}
+:root{--bg:#f2f8ff;--card:#fff;--ink:#0a1f44;--mute:#506283;--line:#d6e4f5;--acc:#0369a1;--sky:#38bdf8;--sky2:#7dd3fc;--soft:#e3f2fd;--navy:#0a1f44;--navy2:#123268;--r:18px}
+[data-theme=dark]{--bg:#06122b;--card:#0d1f45;--ink:#eaf3ff;--mute:#9db3d6;--line:#1c3567;--acc:#38bdf8;--soft:#12295a}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{background:var(--bg);color:var(--ink);font:400 1.03rem/1.7 Manrope,system-ui,sans-serif;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:400 1.03rem/1.7 Inter,system-ui,sans-serif;overflow-x:hidden;transition:background .3s,color .3s}
 h1,h2,h3{font-family:Sora,system-ui,sans-serif;line-height:1.2}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
 .wrap{width:min(1120px,92%);margin:auto}
-section{padding:90px 0}
-h2{font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:10px}
-h2::after{content:"";display:block;width:56px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--teal),var(--gold));margin-top:12px}
-.sub{color:var(--mute);max-width:56ch;margin:14px 0 40px}
-header{position:fixed;inset:0 0 auto;z-index:20;background:rgba(11,37,69,.92);backdrop-filter:blur(12px)}
-nav{display:flex;align-items:center;justify-content:space-between;height:64px;color:#fff}
-.logo{font:800 1.25rem Sora,sans-serif;text-decoration:none}
-.logo span{color:var(--gold)}
-nav ul{display:flex;gap:26px;list-style:none;padding:0}
-nav ul a{text-decoration:none;color:#c5d3e6;font-weight:600;font-size:.95rem;transition:color .2s}
-nav ul a:hover{color:var(--gold)}
-.burger{display:none;background:none;border:1px solid #3b5a85;color:#fff;border-radius:10px;padding:8px 12px;cursor:pointer;font:inherit}
-.hero{min-height:100vh;display:flex;align-items:center;padding:110px 0 70px;background:var(--navy);color:#fff;position:relative;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:-60px;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:48px 48px;animation:grid 12s linear infinite}
-@keyframes grid{to{transform:translate(48px,48px)}}
-.orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.4;animation:float 12s ease-in-out infinite}
-.o1{width:380px;height:380px;background:var(--teal);top:5%;right:8%}
-.o2{width:300px;height:300px;background:var(--gold);bottom:0;left:-4%;opacity:.22;animation-delay:-5s}
-@keyframes float{50%{transform:translate(30px,-30px) scale(1.1)}}
-.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;position:relative}
-.hi{color:var(--gold);font-weight:700;margin-bottom:6px}
-h1{font-size:clamp(2.5rem,6.2vw,4.5rem);font-weight:800;animation:rise .9s both}
+section{padding:92px 0}
+h2{font-size:clamp(1.9rem,4vw,2.7rem)}
+h2::after{content:"";display:block;width:0;height:5px;border-radius:5px;background:linear-gradient(90deg,var(--sky),var(--navy2));margin-top:12px;transition:width 1s .2s}
+.in h2::after,h2.in::after{width:64px}
+.sub{color:var(--mute);max-width:58ch;margin:14px 0 40px}
+#pre{position:fixed;inset:0;z-index:100;background:var(--navy);display:grid;place-content:center;gap:16px;text-align:center;color:#fff;animation:preOut .6s 1.5s forwards}
+#pre b{font:800 2rem Sora}#pre b span{color:var(--sky)}
+#pre i{display:block;width:180px;height:4px;background:#1c3567;border-radius:4px;overflow:hidden;margin:auto}
+#pre i::after{content:"";display:block;height:100%;background:var(--sky);animation:load 1.4s forwards}
+@keyframes load{from{width:0}to{width:100%}}@keyframes preOut{to{opacity:0;visibility:hidden}}
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--sky),#fff);z-index:60}
+#dot{position:fixed;width:34px;height:34px;border:2px solid var(--sky);border-radius:50%;pointer-events:none;z-index:70;transform:translate(-50%,-50%);transition:width .2s,height .2s,background .2s;display:none}
+#dot.h{width:56px;height:56px;background:rgba(56,189,248,.15)}
+header{position:fixed;inset:0 0 auto;z-index:40;background:rgba(10,31,68,.92);backdrop-filter:blur(12px)}
+nav{display:flex;align-items:center;justify-content:space-between;height:66px;color:#fff;gap:12px}
+.logo{font:800 1.3rem Sora,sans-serif;text-decoration:none}.logo span{color:var(--sky)}
+nav ul{display:flex;gap:4px;list-style:none;padding:0}
+nav ul a{text-decoration:none;color:#bcd0ee;font-weight:500;font-size:.92rem;padding:7px 12px;border-radius:999px;transition:.2s}
+nav ul a:hover,nav ul a.on{background:rgba(56,189,248,.18);color:#fff}
+.tools{display:flex;gap:10px}
+.ib{background:none;border:1px solid #2f4f8a;color:#fff;border-radius:999px;padding:7px 14px;cursor:pointer;font:inherit;font-size:.9rem}
+.ib:hover{border-color:var(--sky)}.burger{display:none}
+.hero{min-height:100vh;display:flex;align-items:center;padding:110px 0 70px;background:linear-gradient(160deg,#071a3d,#0a1f44 55%,#123268);color:#fff;position:relative;overflow:hidden;--mx:70%;--my:30%}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(440px circle at var(--mx) var(--my),rgba(56,189,248,.25),transparent 70%)}
+#cv{position:absolute;inset:0;width:100%;height:100%}
+.orb{position:absolute;border-radius:50%;filter:blur(90px);animation:float 13s ease-in-out infinite}
+.o1{width:360px;height:360px;background:#38bdf8;opacity:.22;top:-80px;left:-90px}
+.o2{width:320px;height:320px;background:#3b6fd8;opacity:.3;bottom:-60px;right:6%;animation-delay:-6s}
+@keyframes float{50%{transform:translate(36px,-28px) scale(1.12)}}
+.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;position:relative}
+.badge{display:inline-flex;align-items:center;gap:8px;border:1px solid #2f4f8a;border-radius:999px;padding:5px 16px;font-size:.88rem;color:#d5e5fb;margin-bottom:18px;animation:rise .8s 1.5s both}
+.badge i{width:9px;height:9px;border-radius:50%;background:#58d68d;animation:ping 1.8s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(88,214,141,.6)}70%{box-shadow:0 0 0 9px rgba(88,214,141,0)}}
 @keyframes rise{from{opacity:0;transform:translateY(26px)}}
-.role{font:600 clamp(1.15rem,2.5vw,1.6rem) Sora,sans-serif;color:#7fe0d2;margin:14px 0 16px;min-height:2.2em}
-.role i{display:inline-block;width:3px;height:1.1em;background:var(--gold);vertical-align:-3px;animation:blink 1s steps(1) infinite}
+h1{font-size:clamp(2.6rem,6.4vw,4.7rem);font-weight:800}
+h1 .l{display:inline-block;animation:pop .6s both}
+h1 .g .l{background:linear-gradient(90deg,#38bdf8,#bfe9ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+@keyframes pop{from{opacity:0;transform:translateY(40px) rotate(8deg)}}
+.role{font:600 clamp(1.15rem,2.5vw,1.6rem) Sora,sans-serif;color:var(--sky2);margin:14px 0 16px;min-height:2.2em}
+.role i{display:inline-block;width:3px;height:1.1em;background:var(--sky);vertical-align:-3px;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
-.lead{color:#c5d3e6;max-width:52ch;margin-bottom:26px;animation:rise .9s .2s both}
-.btns{display:flex;gap:12px;flex-wrap:wrap;align-items:center;animation:rise .9s .35s both}
-.btn{display:inline-block;padding:12px 26px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--teal);color:#fff;transition:transform .2s,box-shadow .2s;cursor:pointer;font-family:inherit;font-size:1rem}
-.btn:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(18,165,148,.35)}
-.btn.p{background:var(--teal)}
-.soc{display:flex;gap:10px;margin-top:22px;animation:rise .9s .5s both}
-.soc a{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border:1px solid #3b5a85;border-radius:999px;text-decoration:none;color:#dbe6f5;font-weight:600;font-size:.92rem;transition:.2s}
-.soc a:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px)}
+.lead{color:#c3d6f2;max-width:52ch;margin-bottom:26px;animation:rise .9s 1.7s both}
+.btns{display:flex;gap:12px;flex-wrap:wrap;animation:rise .9s 1.85s both}
+.btn{display:inline-block;padding:12px 26px;border-radius:999px;font:700 1rem Inter,sans-serif;text-decoration:none;border:2px solid var(--sky);color:#fff;transition:transform .2s,box-shadow .2s;cursor:pointer}
+.btn:hover{box-shadow:0 10px 26px rgba(56,189,248,.4)}
+.btn.p{background:var(--sky);color:#06122b}
+.soc{display:flex;gap:10px;margin-top:22px;animation:rise .9s 2s both}
+.soc a{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border:1px solid #2f4f8a;border-radius:999px;text-decoration:none;color:#d5e5fb;font-weight:500;font-size:.92rem;transition:.2s}
+.soc a:hover{border-color:var(--sky);color:#fff;transform:translateY(-2px)}
 .soc svg{width:18px;height:18px;fill:currentColor}
-.code{background:#07182e;border:1px solid #1e3b66;border-radius:var(--r);box-shadow:0 30px 70px rgba(0,0,0,.45);overflow:hidden;animation:bob 6s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(-12px)}}
-.code .bar{display:flex;gap:7px;padding:12px 16px;background:#0e2a4f;align-items:center;font-size:.8rem;color:#9fb4d1}
-.code .bar b{width:11px;height:11px;border-radius:50%;background:#ff6b6b}
-.code .bar b:nth-child(2){background:#ffd166}.code .bar b:nth-child(3){background:#6bd6a0}
-.code .bar span{margin-left:10px}
-pre{padding:20px;font:.88rem/1.7 ui-monospace,Consolas,monospace;color:#cfe0f7;min-height:300px;white-space:pre-wrap}
-.k{color:var(--gold)}.s{color:#7fe0d2}.c{color:#6b86ad}
-.ribbon{background:var(--navy2);color:#9fb4d1;overflow:hidden;padding:14px 0;font:600 .95rem Sora,sans-serif;white-space:nowrap}
-.ribbon div{display:inline-block;animation:slide 28s linear infinite}
-.ribbon span{margin:0 26px}.ribbon span::before{content:"\25C6";color:var(--gold);margin-right:26px}
+.stage{display:grid;place-items:center;gap:22px}
+.orbit{position:relative;width:min(330px,76vw);aspect-ratio:1;animation:spin 26s linear infinite}
+.orbit::before{content:"";position:absolute;inset:6%;border:1px dashed #2f4f8a;border-radius:50%}
+.av{position:absolute;inset:26%;border-radius:50%;background:linear-gradient(135deg,#38bdf8,#e0f4ff);display:grid;place-items:center;font:800 2.6rem Sora;color:#0a1f44;animation:unspin 26s linear infinite;box-shadow:0 0 60px rgba(56,189,248,.5)}
+.ch{position:absolute;top:50%;left:50%;transform:rotate(var(--a)) translateX(min(150px,34vw)) rotate(calc(var(--a)*-1))}
+.ch span{display:block;translate:-50% -50%;background:#0f2a5c;border:1px solid #2f4f8a;border-radius:999px;padding:5px 14px;font-size:.82rem;font-weight:700;white-space:nowrap;animation:unspin 26s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes unspin{to{transform:rotate(-360deg)}}
+.code{width:100%;max-width:440px;background:#050f26;border:1px solid #1c3567;border-radius:var(--r);overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.code .t{display:flex;gap:7px;padding:10px 14px;background:#0d1f45;align-items:center;font-size:.78rem;color:#9db3d6}
+.code .t b{width:10px;height:10px;border-radius:50%;background:#ff6b6b}.code .t b:nth-child(2){background:#ffd166}.code .t b:nth-child(3){background:#6bd6a0}
+pre{padding:16px;font:.8rem/1.6 ui-monospace,Consolas,monospace;color:#dbe8fb;min-height:215px;white-space:pre-wrap}
+.k{color:#38bdf8}.s{color:#9be7c4}.c{color:#6c86b5}
+.rib{background:var(--navy2);color:#d5e5fb;overflow:hidden;padding:10px 0;font:700 .95rem Sora,sans-serif;white-space:nowrap}
+.rib div{display:inline-block;animation:slide 30s linear infinite}.rib.r2 div{animation-direction:reverse;color:var(--sky2)}
+.rib span{margin:0 24px}.rib span::before{content:"\2726";margin-right:24px;color:var(--sky)}
 @keyframes slide{to{transform:translateX(-50%)}}
-.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:28px;box-shadow:0 6px 20px rgba(11,37,69,.05)}
-.about{display:grid;grid-template-columns:1.3fr 1fr;gap:28px}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.stat{text-align:center;padding:14px;background:var(--bg);border-radius:12px}
-.stat b{display:block;font:800 2rem Sora;color:var(--teal)}
-.stat span{color:var(--mute);font-size:.88rem}
-#skills{background:#fff}
-.sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
-.sk h3{font-size:1.1rem;margin-bottom:16px;color:var(--navy2)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px;box-shadow:0 8px 24px rgba(10,31,68,.06);transition:background .3s,border-color .3s,transform .25s}
+.about{display:grid;grid-template-columns:1.3fr 1fr;gap:26px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.stat{text-align:center;padding:16px 8px;background:var(--soft);border-radius:14px}
+.stat b{display:block;font:800 2.1rem Sora;color:var(--acc)}.stat span{color:var(--mute);font-size:.86rem}
+.alt{background:var(--card)}.alt .card{background:var(--bg)}
+.sk,.sg,.svc,.pr{display:grid;gap:20px}
+.sk{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.sk h3{font-size:1.1rem;margin-bottom:16px}
 .bar2{margin-bottom:14px;font-size:.92rem}
-.bar2 div{display:flex;justify-content:space-between;margin-bottom:5px;font-weight:600}
-.track{height:8px;background:#e8eef5;border-radius:9px;overflow:hidden}
-.fill{height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));border-radius:9px;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.bar2 div{display:flex;justify-content:space-between;margin-bottom:5px;font-weight:700}
+.track{height:8px;background:var(--line);border-radius:9px;overflow:hidden}
+.fill{height:100%;width:0;background:linear-gradient(90deg,var(--sky),#3b6fd8);border-radius:9px;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
-.chip{border:1px solid var(--line);border-radius:999px;padding:3px 14px;font-size:.86rem;color:var(--mute);background:var(--bg)}
-.chip.new{border-color:var(--teal);color:var(--teal);background:#e6f6f4;font-weight:700}
-.proj{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px}
-.proj .card{padding:0;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s;will-change:transform}
-.proj .card:hover{box-shadow:0 18px 40px rgba(11,37,69,.15)}
-.thumb{position:relative;height:200px;background:linear-gradient(135deg,var(--navy),var(--navy2));overflow:hidden}
-.thumb svg{width:100%;height:100%}
-.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .5s,opacity .5s}
-.thumb img.alt{opacity:0}.card:hover .thumb img.alt{opacity:1}
-.card:hover .thumb img{transform:scale(1.06)}
+.chip{border:1px solid var(--line);border-radius:999px;padding:3px 14px;font-size:.86rem;color:var(--mute);background:var(--card);transition:.2s}
+.chip:hover{border-color:var(--sky);color:var(--acc);transform:translateY(-2px)}
+.chip.new{border-color:var(--sky);color:var(--acc);background:var(--soft);font-weight:700}
+.sg{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.sg .card{text-align:center}.sg .card:hover,.svc .card:hover,.pr .card:hover{transform:translateY(-8px);border-color:var(--sky)}
+.ic{width:52px;height:52px;border-radius:50%;background:var(--soft);color:var(--acc);display:grid;place-items:center;margin:0 auto 12px;font:800 1.3rem Sora}
+.sg p,.svc p,.pr p{color:var(--mute);font-size:.94rem}
+.proj{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:24px}
+.proj .card{padding:0;overflow:hidden;display:flex;flex-direction:column;will-change:transform}
+.proj .card:hover{box-shadow:0 22px 44px rgba(10,31,68,.2)}
+.thumb{position:relative;height:200px;background:linear-gradient(135deg,#0a1f44,#1b4a9c);overflow:hidden;display:grid;place-items:center;color:#bfe9ff;font:700 1.2rem Sora}
+.thumb::after{content:attr(data-n);padding:0 14px;text-align:center}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .5s,opacity .5s;z-index:1}
+.thumb img.alt2{opacity:0}.card:hover .thumb img.alt2{opacity:1}.card:hover .thumb img{transform:scale(1.06)}
 .body{padding:22px 24px 26px;display:flex;flex-direction:column;gap:10px}
-.tag{align-self:flex-start;background:var(--gold);color:#3b2a00;font-weight:800;font-size:.75rem;padding:2px 12px;border-radius:999px}
-.stack{color:var(--teal);font-weight:700;font-size:.88rem}
-.body ul{padding-left:20px;color:var(--mute);font-size:.96rem}
-.body li{margin-bottom:3px}
+.tag{align-self:flex-start;background:var(--sky);color:#06122b;font-weight:700;font-size:.74rem;padding:2px 12px;border-radius:999px}
+.stack{color:var(--acc);font-weight:700;font-size:.88rem}
+.body ul{padding-left:20px;color:var(--mute);font-size:.95rem}.body li{margin-bottom:3px}
+.svc{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.n{font:800 2.4rem Sora;color:var(--sky);opacity:.5}.svc h3{margin:4px 0 8px}
 .tl{border-left:3px solid var(--line);margin-left:10px}
-.tl div{position:relative;padding:0 0 28px 30px}
-.tl div::before{content:"";position:absolute;left:-11px;top:5px;width:19px;height:19px;border-radius:50%;background:var(--teal);border:4px solid var(--bg);box-shadow:0 0 0 0 rgba(18,165,148,.5);animation:pulse 2.4s infinite}
-@keyframes pulse{70%{box-shadow:0 0 0 12px rgba(18,165,148,0)}}
-.tl h3{font-size:1.15rem}.tl p{color:var(--mute)}
-#process{background:#fff}
-.edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
-.edu p{color:var(--mute)}
-#contact{background:var(--navy);color:#fff}
-#contact .sub{color:#b5c5db}
+.tl>div{position:relative;padding:0 0 28px 30px}
+.tl>div::before{content:"";position:absolute;left:-11px;top:5px;width:19px;height:19px;border-radius:50%;background:var(--sky);border:4px solid var(--bg);animation:pulse 2.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(56,189,248,.6)}70%{box-shadow:0 0 0 12px rgba(56,189,248,0)}}
+.tl small{color:var(--acc);font-weight:700}.tl p{color:var(--mute)}
+.pr{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));counter-reset:s}
+.pr .card::before{counter-increment:s;content:"0" counter(s);font:800 2rem Sora;color:var(--sky);display:block;margin-bottom:6px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 22px;margin-bottom:12px;max-width:820px}
+summary{cursor:pointer;font:700 1.02rem Sora;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";color:var(--acc);font-size:1.4rem;line-height:1;transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--mute);margin-top:10px;animation:rise .4s}
+#contact{background:linear-gradient(160deg,#071a3d,#0a1f44);color:#fff}#contact .sub{color:#bcd0ee}
 .ct{display:grid;grid-template-columns:1fr 1fr;gap:40px}
 form{display:grid;gap:14px;max-width:560px}
-input,textarea{width:100%;background:#0e2a4f;border:1px solid #2a4a78;color:#fff;padding:14px;border-radius:12px;font:inherit}
-input::placeholder,textarea::placeholder{color:#8aa3c6}
-.ct a.l{display:block;margin-bottom:10px;color:#7fe0d2;text-decoration:none;font-weight:600}
-.ct a.l:hover{color:var(--gold)}
-footer{text-align:center;padding:24px;background:#071a33;color:#8aa3c6;font-size:.9rem}
-.rv{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s}
-.rv.in{opacity:1;transform:none}
-@media(max-width:860px){
- .grid,.about,.ct{grid-template-columns:1fr}
- .burger{display:block}
- nav ul{position:absolute;top:64px;left:0;right:0;flex-direction:column;background:var(--navy2);padding:18px 6%;gap:16px;display:none}
- nav ul.open{display:flex}
- section{padding:68px 0}
+input,textarea{width:100%;background:#0f2a5c;border:1px solid #2f4f8a;color:#fff;padding:14px;border-radius:12px;font:inherit;transition:border-color .2s,box-shadow .2s}
+input:focus,textarea:focus{border-color:var(--sky);box-shadow:0 0 0 3px rgba(56,189,248,.25);outline:0}
+input::placeholder,textarea::placeholder{color:#8aa3cc}
+.ct a.l{display:block;margin-bottom:10px;color:var(--sky2);text-decoration:none;font-weight:700}.ct a.l:hover{color:#fff}
+footer{text-align:center;padding:24px;background:#050f26;color:#8aa3cc;font-size:.9rem}
+#top2{position:fixed;right:20px;bottom:22px;width:46px;height:46px;border-radius:50%;border:0;background:var(--sky);color:#06122b;font-size:1.3rem;cursor:pointer;z-index:45;opacity:0;transform:translateY(20px);transition:.3s;pointer-events:none}
+#top2.s{opacity:1;transform:none;pointer-events:auto}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s}
+.rl{opacity:0;transform:translateX(-50px);transition:opacity .8s,transform .8s}
+.rr{opacity:0;transform:translateX(50px);transition:opacity .8s,transform .8s}
+.rz{opacity:0;transform:scale(.85);transition:opacity .8s,transform .8s}
+.rv.in,.rl.in,.rr.in,.rz.in{opacity:1;transform:none}
+@media(max-width:900px){
+ .grid,.about,.ct{grid-template-columns:1fr}.burger{display:inline-block}
+ nav ul{position:absolute;top:66px;left:0;right:0;flex-direction:column;background:#0f2a5c;padding:16px 6%;display:none}
+ nav ul.open{display:flex}section{padding:70px 0}
 }
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.fill{width:var(--w)!important}}
+@media(hover:hover) and (pointer:fine){#dot{display:block}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.rl,.rr,.rz{opacity:1;transform:none}.fill{width:var(--w)!important}#pre{display:none}#dot{display:none!important}}
 </style>
 </head>
 <body>
+<div id="pre"><b>Halima<span>.</span>dev</b><i></i></div>
+<div id="bar"></div><div id="dot"></div>
 <header><div class="wrap"><nav>
  <a class="logo" href="#top">Halima<span>.</span>dev</a>
- <button class="burger" aria-label="Open menu" aria-expanded="false">Menu</button>
  <ul id="menu">
   <li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#projects">Projects</a></li>
-  <li><a href="#process">Process</a></li><li><a href="#education">Education</a></li><li><a href="#contact">Contact</a></li>
+  <li><a href="#services">Services</a></li><li><a href="#journey">Journey</a></li><li><a href="#faq">FAQ</a></li><li><a href="#contact">Contact</a></li>
  </ul>
+ <div class="tools"><button class="ib" id="th" aria-label="Toggle dark mode">Dark</button><button class="ib burger" aria-label="Open menu" aria-expanded="false">Menu</button></div>
 </nav></div></header>
 
 <main id="top">
-<section class="hero"><div class="orb o1"></div><div class="orb o2"></div>
+<section class="hero" id="hero"><canvas id="cv"></canvas><div class="orb o1"></div><div class="orb o2"></div>
 <div class="wrap grid">
  <div>
-  <p class="hi">Hi, I'm</p>
-  <h1>Halima M. Asif</h1>
+  <span class="badge"><i></i>Open to work</span>
+  <p style="color:#c3d6f2;font-weight:500">Hi, I'm</p>
+  <h1 id="name"><span class="w">Halima</span> <span class="w g">M. Asif</span></h1>
   <p class="role"><span id="typed"></span><i></i></p>
   <p class="lead">I build fast, responsive, database-driven websites with PHP, Laravel, ASP.NET Core and WordPress, from the first sketch to the live server.</p>
-  <div class="btns"><a class="btn p" href="#projects">See my projects</a><a class="btn" href="halima-cv.pdf" download>Download CV</a></div>
+  <div class="btns"><a class="btn p mg" href="#projects">View my work</a><a class="btn mg" href="halima-cv.pdf" download>Download CV</a></div>
   <div class="soc">
    <a href="https://www.linkedin.com/in/halima-muhammad-asif-9746bb40a/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.6V9h3.5v11.5z"/></svg>LinkedIn</a>
    <a href="https://github.com/halimaasif" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub</a>
   </div>
  </div>
- <div class="code" aria-hidden="true">
-  <div class="bar"><b></b><b></b><b></b><span>StudentController.php</span></div>
-  <pre id="code"></pre>
+ <div class="stage">
+  <div class="orbit" aria-hidden="true"><div class="av">HA</div>
+   <div class="ch" style="--a:0deg"><span>Laravel</span></div><div class="ch" style="--a:60deg"><span>PHP</span></div><div class="ch" style="--a:120deg"><span>ASP.NET</span></div>
+   <div class="ch" style="--a:180deg"><span>MySQL</span></div><div class="ch" style="--a:240deg"><span>JS</span></div><div class="ch" style="--a:300deg"><span>WordPress</span></div>
+  </div>
+  <div class="code" aria-hidden="true"><div class="t"><b></b><b></b><b></b><span>StudentController.php</span></div><pre id="code"></pre></div>
  </div>
 </div></section>
 
-<div class="ribbon" aria-hidden="true"><div>
- <span>PHP</span><span>Laravel</span><span>ASP.NET Core</span><span>.NET MVC</span><span>MySQL</span><span>SQL Server</span><span>WordPress</span><span>Bootstrap 5</span><span>JavaScript</span>
- <span>PHP</span><span>Laravel</span><span>ASP.NET Core</span><span>.NET MVC</span><span>MySQL</span><span>SQL Server</span><span>WordPress</span><span>Bootstrap 5</span><span>JavaScript</span>
-</div></div>
+<div class="rib" aria-hidden="true"><div><span>PHP</span><span>Laravel</span><span>ASP.NET Core</span><span>.NET MVC</span><span>MySQL</span><span>SQL Server</span><span>WordPress</span><span>Bootstrap 5</span><span>JavaScript</span><span>PHP</span><span>Laravel</span><span>ASP.NET Core</span><span>.NET MVC</span><span>MySQL</span><span>SQL Server</span><span>WordPress</span><span>Bootstrap 5</span><span>JavaScript</span></div></div>
+<div class="rib r2" aria-hidden="true"><div><span>Responsive Design</span><span>Clean Code</span><span>Authentication</span><span>CRUD</span><span>On-Page SEO</span><span>Debugging</span><span>Responsive Design</span><span>Clean Code</span><span>Authentication</span><span>CRUD</span><span>On-Page SEO</span><span>Debugging</span></div></div>
 
 <section id="about"><div class="wrap">
- <h2>About me</h2><p class="sub">Detail-oriented and curious, with a habit of debugging until things are clean.</p>
- <div class="about rv">
-  <div class="card"><p>I'm a Full Stack Web Developer based in Karachi. I build responsive, database-driven websites with PHP, MySQL, Laravel and WordPress, and I'm growing into the Microsoft stack with .NET MVC and ASP.NET Core.</p><br><p>I care about clean code, practical problem-solving and interfaces that feel easy to use. My work covers authentication, CRUD, sessions, form validation, database design, SEO and debugging.</p></div>
-  <div class="card stats">
+ <h2 class="rv">About me</h2><p class="sub">Detail-oriented and curious, with a habit of debugging until things are clean.</p>
+ <div class="about">
+  <div class="card rl"><p>I'm a Full Stack Web Developer based in Karachi. I build responsive, database-driven websites with PHP, MySQL, Laravel and WordPress, and I'm growing into the Microsoft stack with .NET MVC and ASP.NET Core.</p><br><p>I care about clean code, practical problem-solving and interfaces that feel easy to use. My work covers authentication, CRUD, sessions, form validation, database design, SEO and debugging.</p></div>
+  <div class="card stats rr">
    <div class="stat"><b data-count="5">0</b><span>Projects built</span></div>
    <div class="stat"><b data-count="3">0</b><span>Frameworks</span></div>
    <div class="stat"><b data-count="2">0</b><span>Databases</span></div>
@@ -169,97 +205,130 @@ footer{text-align:center;padding:24px;background:#071a33;color:#8aa3c6;font-size
  </div>
 </div></section>
 
-<section id="skills"><div class="wrap">
- <h2>Skills</h2><p class="sub">Highlighted skills are my newest additions.</p>
+<section id="skills" class="alt"><div class="wrap">
+ <h2 class="rv">Skills</h2><p class="sub">Highlighted skills are my newest additions.</p>
  <div class="sk">
-  <div class="card"><h3>Backend</h3>
+  <div class="card rv"><h3>Backend</h3>
    <div class="bar2"><div><span>PHP</span><span>85%</span></div><div class="track"><div class="fill" data-w="85"></div></div></div>
    <div class="bar2"><div><span>Laravel (MVC)</span><span>80%</span></div><div class="track"><div class="fill" data-w="80"></div></div></div>
    <div class="bar2"><div><span>.NET MVC</span><span>65%</span></div><div class="track"><div class="fill" data-w="65"></div></div></div>
    <div class="bar2"><div><span>ASP.NET Core</span><span>60%</span></div><div class="track"><div class="fill" data-w="60"></div></div></div>
-   <div class="chips"><span class="chip new">.NET MVC</span><span class="chip new">ASP.NET Core</span><span class="chip">Authentication</span><span class="chip">Sessions</span></div>
-  </div>
-  <div class="card"><h3>Frontend</h3>
+   <div class="chips"><span class="chip new">.NET MVC</span><span class="chip new">ASP.NET Core</span><span class="chip">Authentication</span><span class="chip">Sessions</span></div></div>
+  <div class="card rv"><h3>Frontend</h3>
    <div class="bar2"><div><span>HTML5 &amp; CSS3</span><span>90%</span></div><div class="track"><div class="fill" data-w="90"></div></div></div>
    <div class="bar2"><div><span>JavaScript &amp; jQuery</span><span>78%</span></div><div class="track"><div class="fill" data-w="78"></div></div></div>
    <div class="bar2"><div><span>Bootstrap 5</span><span>88%</span></div><div class="track"><div class="fill" data-w="88"></div></div></div>
-   <div class="chips"><span class="chip">Responsive Design</span><span class="chip">UI Design</span></div>
-  </div>
-  <div class="card"><h3>Database</h3>
+   <div class="chips"><span class="chip">Responsive Design</span><span class="chip">UI Design</span></div></div>
+  <div class="card rv"><h3>Database</h3>
    <div class="bar2"><div><span>MySQL</span><span>85%</span></div><div class="track"><div class="fill" data-w="85"></div></div></div>
    <div class="bar2"><div><span>SQL Server</span><span>72%</span></div><div class="track"><div class="fill" data-w="72"></div></div></div>
-   <div class="chips"><span class="chip">Joins</span><span class="chip">GROUP BY</span><span class="chip">HAVING</span><span class="chip">Database Design</span></div>
-  </div>
-  <div class="card"><h3>CMS, SEO &amp; Tools</h3>
-   <div class="chips"><span class="chip">WordPress</span><span class="chip">Theme Customization</span><span class="chip">On-Page SEO</span><span class="chip">Meta Tags</span><span class="chip">Performance</span><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">VS Code</span><span class="chip">XAMPP</span><span class="chip">WAMP</span><span class="chip">cPanel</span><span class="chip">Canva</span></div>
-  </div>
+   <div class="chips"><span class="chip">Joins</span><span class="chip">GROUP BY</span><span class="chip">HAVING</span><span class="chip">Database Design</span></div></div>
+  <div class="card rv"><h3>CMS, SEO &amp; Tools</h3>
+   <div class="chips"><span class="chip">WordPress</span><span class="chip">Theme Customization</span><span class="chip">On-Page SEO</span><span class="chip">Meta Tags</span><span class="chip">Performance</span><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">VS Code</span><span class="chip">XAMPP</span><span class="chip">WAMP</span><span class="chip">cPanel</span><span class="chip">Canva</span></div></div>
  </div>
 </div></section>
 
-<section id="projects"><div class="wrap">
- <h2>Selected projects</h2><p class="sub">Real, working websites with databases behind them. Hover over Medico or SoundWave to see a second screen.</p>
+<section id="strengths"><div class="wrap">
+ <h2 class="rv">Why work with me</h2><p class="sub">The habits I bring to every project.</p>
+ <div class="sg">
+  <div class="card rz"><div class="ic">✓</div><h3>Problem-Solving</h3><p>I break big problems into small, testable steps.</p></div>
+  <div class="card rz"><div class="ic">✓</div><h3>Debugging</h3><p>I track down the root cause instead of patching symptoms.</p></div>
+  <div class="card rz"><div class="ic">✓</div><h3>Clean Coding</h3><p>Readable, organized code that is easy to maintain.</p></div>
+  <div class="card rz"><div class="ic">✓</div><h3>Quick Learning</h3><p>Currently adding .NET MVC and ASP.NET Core to my stack.</p></div>
+  <div class="card rz"><div class="ic">✓</div><h3>Attention to Detail</h3><p>Validation, responsive checks and polished layouts.</p></div>
+  <div class="card rz"><div class="ic">✓</div><h3>Team Collaboration</h3><p>Clear communication and Git/GitHub workflow.</p></div>
+ </div>
+</div></section>
+
+<section id="projects" class="alt"><div class="wrap">
+ <h2 class="rv">Selected projects</h2><p class="sub">Real, working websites with databases behind them. Hover over Medico or SoundWave to see a second screen.</p>
  <div class="proj">
-  <article class="card rv"><div class="thumb"><svg viewBox="0 0 400 200"><rect x="30" y="24" width="340" height="152" rx="10" fill="#fff" opacity=".95"/><rect x="30" y="24" width="340" height="22" rx="10" fill="#12a594"/><rect x="48" y="64" width="150" height="14" rx="4" fill="#0b2545"/><rect x="48" y="88" width="110" height="8" rx="4" fill="#9fb4d1"/><rect x="48" y="130" width="70" height="22" rx="11" fill="#f2b134"/><rect x="230" y="64" width="120" height="96" rx="8" fill="#e6f6f4"/><path d="M290 90v40M270 110h40" stroke="#12a594" stroke-width="10" stroke-linecap="round"/></svg><img src="medico.jpg" alt="Medico symptom checker" loading="lazy" onerror="this.remove()"><img class="alt" src="medico-login.jpg" alt="Medico login page" loading="lazy" onerror="this.remove()"></div>
+  <article class="card rl"><div class="thumb" data-n="Medico"><img src="medico.jpg" alt="Medico symptom checker" loading="lazy" onerror="this.remove()"><img class="alt2" src="medico-login.jpg" alt="Medico login page" loading="lazy" onerror="this.remove()"></div>
    <div class="body"><span class="tag">Newest</span><h3>Medico: Healthcare &amp; Medical Store</h3><span class="stack">Laravel · PHP MVC · MySQL · Bootstrap</span>
    <ul><li>Real-world medical website built on Laravel's MVC architecture.</li><li>Secure login, registration, sessions and form validation.</li><li>Symptom checker (Medico Diagnostics) with text and voice input.</li><li>User profile settings and MySQL-backed records.</li><li>Fully responsive on mobile, tablet and desktop.</li></ul></div></article>
-
-  <article class="card rv"><div class="thumb"><svg viewBox="0 0 400 200"><rect x="30" y="24" width="340" height="152" rx="10" fill="#fff" opacity=".95"/><rect x="48" y="40" width="90" height="10" rx="4" fill="#0b2545"/><rect x="48" y="62" width="150" height="20" rx="5" fill="#e8eef5"/><rect x="48" y="90" width="150" height="20" rx="5" fill="#e8eef5"/><rect x="48" y="118" width="150" height="20" rx="5" fill="#e8eef5"/><rect x="48" y="146" width="64" height="18" rx="9" fill="#12a594"/><g fill="#0b2545"><rect x="222" y="62" width="130" height="10" rx="3"/></g><g fill="#c9d6e6"><rect x="222" y="82" width="130" height="8" rx="3"/><rect x="222" y="98" width="130" height="8" rx="3"/><rect x="222" y="114" width="130" height="8" rx="3"/><rect x="222" y="130" width="130" height="8" rx="3"/></g></svg><img src="student-management.jpg" alt="Student Management add-student form" loading="lazy" onerror="this.remove()"></div>
+  <article class="card rr"><div class="thumb" data-n="Student Management System"><img src="student-management.jpg" alt="Student Management add-student form" loading="lazy" onerror="this.remove()"></div>
    <div class="body"><span class="tag">New</span><h3>Student Management System</h3><span class="stack">PHP · Laravel · MySQL · Bootstrap</span>
    <ul><li>Add Student form saves each record directly to the MySQL database.</li><li>Laravel MVC with models, controllers, migrations and Blade views.</li><li>Server-side form validation with clear error messages.</li><li>Student list with view, edit and delete (CRUD).</li></ul></div></article>
-
-  <article class="card rv"><div class="thumb"><svg viewBox="0 0 400 200"><rect x="30" y="24" width="340" height="152" rx="10" fill="#fff" opacity=".95"/><circle cx="90" cy="100" r="34" fill="#12a594"/><path d="M82 86l22 14-22 14z" fill="#fff"/><rect x="150" y="70" width="190" height="12" rx="4" fill="#0b2545"/><rect x="150" y="94" width="150" height="8" rx="4" fill="#9fb4d1"/><rect x="150" y="116" width="170" height="8" rx="4" fill="#c9d6e6"/></svg><img src="Capture.PNG" alt="SoundWave Studio home page" loading="lazy" onerror="this.remove()"><img class="alt" src="images/Capture.PNG" alt="SoundWave Studio music tracks page" loading="lazy" onerror="this.remove()"></div>
+  <article class="card rl"><div class="thumb" data-n="SoundWave Studio"><img src="Capture.PNG" alt="SoundWave Studio home page" loading="lazy" onerror="this.remove()"><img class="alt2" src="images/Capture.PNG" alt="SoundWave Studio music tracks page" loading="lazy" onerror="this.remove()"></div>
    <div class="body"><h3>SoundWave Studio</h3><span class="stack">PHP · MySQL · Bootstrap · jQuery</span>
-   <ul><li>Music and video platform with artists, albums, genres and languages.</li><li>Login/signup, sessions and validation for controlled access.</li><li>CRUD forms, search and ratings/reviews with a responsive UI.</li></ul></div></article>
-
-  <article class="card rv"><div class="thumb"><svg viewBox="0 0 400 200"><rect x="30" y="24" width="340" height="152" rx="10" fill="#fff" opacity=".95"/><rect x="48" y="44" width="80" height="60" rx="8" fill="#f2b134"/><rect x="140" y="44" width="80" height="60" rx="8" fill="#12a594"/><rect x="232" y="44" width="80" height="60" rx="8" fill="#13315c"/><rect x="48" y="118" width="264" height="10" rx="4" fill="#c9d6e6"/><rect x="48" y="140" width="110" height="22" rx="11" fill="#0b2545"/></svg><img src="Capture home.PNG" alt="London Bakers &amp; Sweets home page" loading="lazy" onerror="this.remove()"></div>
+   <ul><li>Music and video platform with artists, albums, genres and languages.</li><li>Login/signup, sessions and validation for controlled access.</li><li>Admin dashboard with CRUD for tracks, videos, artists, users and reviews.</li><li>Search and ratings/reviews with a responsive UI.</li></ul></div></article>
+  <article class="card rr"><div class="thumb" data-n="London Bakers &amp; Sweets"><img src="Capture home.PNG" alt="London Bakers &amp; Sweets home page" loading="lazy" onerror="this.remove()"></div>
    <div class="body"><h3>London Bakers &amp; Sweets</h3><span class="stack">E-commerce · Jan–Feb 2025 · PHP · MySQL</span>
    <ul><li>Shopping cart and checkout workflow.</li><li>PHP sessions, coupon logic and MySQL product/order data.</li><li>localStorage cart persistence across all screen sizes.</li></ul></div></article>
-
-  <article class="card rv"><div class="thumb"><svg viewBox="0 0 400 200"><rect x="30" y="24" width="340" height="152" rx="10" fill="#fff" opacity=".95"/><rect x="30" y="24" width="340" height="60" rx="10" fill="#13315c"/><rect x="50" y="42" width="140" height="14" rx="4" fill="#f2b134"/><rect x="50" y="100" width="90" height="60" rx="6" fill="#e6f6f4"/><rect x="154" y="100" width="90" height="60" rx="6" fill="#e6f6f4"/><rect x="258" y="100" width="90" height="60" rx="6" fill="#e6f6f4"/></svg><img src="wordpress-ui.jpg" alt="Sample WordPress theme layout" loading="lazy" onerror="this.remove()"></div>
+  <article class="card rz"><div class="thumb" data-n="WordPress &amp; UI"><img src="wordpress-ui.jpg" alt="Sample WordPress theme layout" loading="lazy" onerror="this.remove()"></div>
    <div class="body"><h3>WordPress &amp; UI Projects</h3><span class="stack">WordPress · SEO · UI design</span>
    <ul><li>Customized themes and layouts with basic SEO improvements.</li><li>Modern UI and banner designs with clear visual hierarchy.</li></ul></div></article>
  </div>
 </div></section>
 
-<section id="process"><div class="wrap">
- <h2>How I work</h2><p class="sub">The same four steps on every project.</p>
- <div class="tl rv">
-  <div><h3>Discovery</h3><p>Goals, users, requirements and features.</p></div>
-  <div><h3>Design</h3><p>Structure, UI, flow and responsive layout.</p></div>
-  <div><h3>Develop</h3><p>Frontend, backend, database and testing.</p></div>
-  <div><h3>Deploy</h3><p>Hosting, final testing and optimization.</p></div>
+<section id="services"><div class="wrap">
+ <h2 class="rv">What I can build for you</h2><p class="sub">From a first idea to a working website.</p>
+ <div class="svc">
+  <div class="card rv"><div class="n">01</div><h3>Custom web applications</h3><p>Database-driven apps with Laravel or ASP.NET Core: login, dashboards, forms and CRUD.</p></div>
+  <div class="card rv"><div class="n">02</div><h3>Responsive websites</h3><p>Clean, fast layouts with HTML, CSS, Bootstrap and JavaScript for every screen.</p></div>
+  <div class="card rv"><div class="n">03</div><h3>WordPress &amp; SEO</h3><p>Theme customization, on-page SEO, meta tags and performance improvements.</p></div>
+  <div class="card rv"><div class="n">04</div><h3>Database design</h3><p>Relational design and SQL queries in MySQL and SQL Server, with validated data.</p></div>
  </div>
 </div></section>
 
-<section id="education"><div class="wrap">
- <h2>Education</h2><p class="sub">&nbsp;</p>
- <div class="edu rv">
-  <div class="card"><h3>Software Engineering Diploma</h3><p>Aptech, Scheme-33, Karachi<br>In progress</p></div>
-  <div class="card"><h3>Intermediate, Commerce</h3><p>Govt. Degree Girls College, Karachi<br>2022 – 2024</p></div>
+<section id="journey" class="alt"><div class="wrap">
+ <h2 class="rv">My journey</h2><p class="sub">Education and milestones.</p>
+ <div class="tl">
+  <div class="rl"><small>2022 – 2024</small><h3>Intermediate, Commerce</h3><p>Govt. Degree Girls College, Karachi</p></div>
+  <div class="rl"><small>Jan – Feb 2025</small><h3>London Bakers &amp; Sweets</h3><p>Built my first full e-commerce website with PHP and MySQL.</p></div>
+  <div class="rl"><small>Present</small><h3>Software Engineering Diploma</h3><p>Aptech, Scheme-33, Karachi. Building Laravel projects like Medico and Student Management.</p></div>
+  <div class="rl"><small>Now</small><h3>Growing into .NET</h3><p>Learning .NET MVC and ASP.NET Core to become a stronger full stack developer.</p></div>
  </div>
+</div></section>
+
+<section id="process"><div class="wrap">
+ <h2 class="rv">How I work</h2><p class="sub">The same four steps on every project.</p>
+ <div class="pr">
+  <div class="card rz"><h3>Discovery</h3><p>Goals, users, requirements and features.</p></div>
+  <div class="card rz"><h3>Design</h3><p>Structure, UI, flow and responsive layout.</p></div>
+  <div class="card rz"><h3>Develop</h3><p>Frontend, backend, database and testing.</p></div>
+  <div class="card rz"><h3>Deploy</h3><p>Hosting, final testing and optimization.</p></div>
+ </div>
+</div></section>
+
+<section id="faq" class="alt"><div class="wrap">
+ <h2 class="rv">FAQ</h2><p class="sub">Quick answers.</p>
+ <details class="rv"><summary>Which technologies do you work with?</summary><p>PHP, Laravel, MySQL, WordPress, JavaScript, jQuery and Bootstrap. I am also learning .NET MVC and ASP.NET Core with SQL Server.</p></details>
+ <details class="rv"><summary>Are your websites mobile friendly?</summary><p>Yes. I test every layout on mobile, tablet and desktop.</p></details>
+ <details class="rv"><summary>Can you work on WordPress sites?</summary><p>Yes. I customize themes and layouts and handle on-page SEO such as meta tags and performance.</p></details>
+ <details class="rv"><summary>How can I contact you?</summary><p>Use the form below, email me, or message me on LinkedIn.</p></details>
 </div></section>
 
 <section id="contact"><div class="wrap">
- <h2>Let's work together</h2><p class="sub">Have a project or a job in mind? Send a message.</p>
+ <h2 class="rv" style="color:#fff">Let's work together</h2><p class="sub">Have a project or a job in mind? Send a message.</p>
  <div class="ct">
-  <form id="f"><input id="n" placeholder="Your name" required><input id="e" type="email" placeholder="Your email" required><textarea id="m" rows="5" placeholder="How can I help?" required></textarea><button class="btn p" type="submit">Send message</button></form>
-  <div>
+  <form id="f" class="rl"><input id="n" placeholder="Your name" required><input id="e" type="email" placeholder="Your email" required><textarea id="m" rows="5" placeholder="How can I help?" required></textarea><button class="btn p mg" type="submit">Send message</button></form>
+  <div class="rr">
    <a class="l" href="mailto:Halimaasif0721@gmail.com">Halimaasif0721@gmail.com</a>
    <a class="l" href="https://www.linkedin.com/in/halima-muhammad-asif-9746bb40a/" target="_blank" rel="noopener">LinkedIn: halima-muhammad-asif</a>
    <a class="l" href="https://github.com/halimaasif" target="_blank" rel="noopener">GitHub: halimaasif</a>
-   <p style="color:#b5c5db">Karachi, Pakistan</p>
+   <p style="color:#bcd0ee">Karachi, Pakistan</p>
   </div>
  </div>
 </div></section>
 </main>
 <footer>© <span id="y"></span> Halima M. Asif. Full Stack Web Developer.</footer>
+<button id="top2" aria-label="Back to top">↑</button>
 
 <script>
-const $=s=>document.querySelector(s),reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s),reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 $('#y').textContent=new Date().getFullYear();
+// theme
+const root=document.documentElement,th=$('#th');let saved=null;try{saved=localStorage.getItem('theme')}catch(e){}
+const setT=t=>{root.dataset.theme=t;th.textContent=t==='dark'?'Light':'Dark'};setT(saved||'light');
+th.onclick=()=>{const t=root.dataset.theme==='dark'?'light':'dark';setT(t);try{localStorage.setItem('theme',t)}catch(e){}};
+// menu
 const b=$('.burger'),m=$('#menu');
 b.onclick=()=>{const o=m.classList.toggle('open');b.setAttribute('aria-expanded',o)};
 m.onclick=e=>{if(e.target.tagName==='A'){m.classList.remove('open');b.setAttribute('aria-expanded',false)}};
+// name letters
+if(!reduce){let d=1.5;$$('#name .w').forEach(w=>{const t=w.textContent;w.textContent='';[...t].forEach(ch=>{const s=document.createElement('span');s.className='l';s.textContent=ch;s.style.animationDelay=(d+=.05)+'s';w.appendChild(s)})})}
+// typed roles
 const roles=['Full Stack Web Developer','Laravel & PHP Developer','ASP.NET Core Learner','WordPress & SEO Builder'];
 let ri=0,ci=0,del=false;
 (function type(){const t=roles[ri];$('#typed').textContent=t.slice(0,ci);
@@ -267,6 +336,7 @@ let ri=0,ci=0,del=false;
  if(!del&&ci===t.length){del=true;return setTimeout(type,1500)}
  if(del&&ci===0){del=false;ri=(ri+1)%roles.length}
  ci+=del?-1:1;setTimeout(type,del?35:75)})();
+// code typing
 const code=`<span class="c">// Student Management: add student</span>
 <span class="k">public function</span> store(Request $r) {
   $data = $r->validate([
@@ -276,31 +346,54 @@ const code=`<span class="c">// Student Management: add student</span>
   ]);
   Student::create($data);
   <span class="k">return</span> redirect()
-    ->route(<span class="s">'students.index'</span>)
-    ->with(<span class="s">'success'</span>, <span class="s">'Student saved'</span>);
+    ->route(<span class="s">'students.index'</span>);
 }`;
 const pre=$('#code');
 if(reduce){pre.innerHTML=code}else{
  const tmp=document.createElement('div');tmp.innerHTML=code;const total=tmp.textContent.length;let n=0;
- (function walk(){n+=3;let count=0,out='';
+ setTimeout(function walk(){n+=3;let count=0,out='';
   (function r(node){node.childNodes.forEach(c=>{if(count>=n)return;
    if(c.nodeType===3){const take=c.textContent.slice(0,n-count);out+=take.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');count+=take.length}
    else{out+=`<span class="${c.className}">`;r(c);out+='</span>'}})})(tmp);
-  pre.innerHTML=out;if(n<total)setTimeout(walk,24)})();
+  pre.innerHTML=out;if(n<total)setTimeout(walk,24)},1600);
 }
-document.querySelectorAll('.fill').forEach(f=>f.style.setProperty('--w',f.dataset.w+'%'));
+// particles
+const cv=$('#cv'),cx=cv.getContext('2d');let P=[],W,H;
+function rs(){W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight;P=Array.from({length:Math.min(60,Math.floor(W/22))},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.5,vy:(Math.random()-.5)*.5}))}
+function draw(){cx.clearRect(0,0,W,H);
+ P.forEach((p,i)=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+  cx.fillStyle='rgba(125,211,252,.7)';cx.beginPath();cx.arc(p.x,p.y,1.8,0,7);cx.fill();
+  for(let j=i+1;j<P.length;j++){const q=P[j],d=Math.hypot(p.x-q.x,p.y-q.y);if(d<120){cx.strokeStyle=`rgba(125,211,252,${.25*(1-d/120)})`;cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(q.x,q.y);cx.stroke()}}});
+ requestAnimationFrame(draw)}
+rs();addEventListener('resize',rs);if(!reduce)draw();
+// reveal, bars, counters
+$$('.fill').forEach(f=>f.style.setProperty('--w',f.dataset.w+'%'));
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;
  const t=e.target;t.classList.add('in');
  t.querySelectorAll('.fill').forEach(f=>f.style.width=f.dataset.w+'%');
  t.querySelectorAll('[data-count]').forEach(c=>{const end=+c.dataset.count,suf=c.dataset.suffix||'+';let v=0;
   const step=()=>{v=Math.min(end,v+Math.ceil(end/40));c.textContent=v+(v===end?suf:'');if(v<end)requestAnimationFrame(step)};step()});
- io.unobserve(t)}),{threshold:.2});
-document.querySelectorAll('.rv,.sk').forEach((el,i)=>{el.style.transitionDelay=(i%3)*.12+'s';io.observe(el)});
-// light tilt on project cards
-if(!reduce)document.querySelectorAll('.proj .card').forEach(c=>{
- c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
-  c.style.transform=`perspective(800px) rotateY(${x*6}deg) rotateX(${-y*6}deg) translateY(-6px)`});
- c.addEventListener('mouseleave',()=>c.style.transform='')});
+ io.unobserve(t)}),{threshold:.15});
+$$('.rv,.rl,.rr,.rz').forEach((el,i)=>{el.style.transitionDelay=(i%4)*.1+'s';io.observe(el)});
+// scroll: progress, active nav, back to top
+const links=[...$$('nav ul a')],secs=links.map(a=>$(a.getAttribute('href')));
+addEventListener('scroll',()=>{
+ const h=document.documentElement;$('#bar').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+ const y=scrollY+120;links.forEach((a,i)=>a.classList.toggle('on',secs[i].offsetTop<=y&&secs[i].offsetTop+secs[i].offsetHeight>y));
+ $('#top2').classList.toggle('s',scrollY>600)},{passive:true});
+$('#top2').onclick=()=>scrollTo({top:0,behavior:'smooth'});
+// mouse effects
+if(!reduce){
+ const hero=$('#hero'),dot=$('#dot');
+ hero.addEventListener('mousemove',e=>{const r=hero.getBoundingClientRect();hero.style.setProperty('--mx',(e.clientX-r.left)+'px');hero.style.setProperty('--my',(e.clientY-r.top)+'px')});
+ addEventListener('mousemove',e=>{dot.style.left=e.clientX+'px';dot.style.top=e.clientY+'px'});
+ $$('a,button,summary,.card').forEach(el=>{el.addEventListener('mouseenter',()=>dot.classList.add('h'));el.addEventListener('mouseleave',()=>dot.classList.remove('h'))});
+ $$('.proj .card').forEach(c=>{
+  c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+   c.style.transition='transform .1s';c.style.transform=`perspective(800px) rotateY(${x*6}deg) rotateX(${-y*6}deg) translateY(-6px)`});
+  c.addEventListener('mouseleave',()=>{c.style.transition='';c.style.transform=''})});
+ $$('.mg').forEach(bt=>{bt.addEventListener('mousemove',e=>{const r=bt.getBoundingClientRect();bt.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.2}px,${(e.clientY-r.top-r.height/2)*.3}px)`});bt.addEventListener('mouseleave',()=>bt.style.transform='')});
+}
 $('#f').onsubmit=e=>{e.preventDefault();
  const s=encodeURIComponent('Portfolio message from '+$('#n').value);
  const body=encodeURIComponent($('#m').value+'\n\n'+$('#n').value+' ('+$('#e').value+')');
